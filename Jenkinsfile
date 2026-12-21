@@ -1,3 +1,4 @@
+
 pipeline {
     agent {
         label 'Jenkins-Agent'
@@ -9,11 +10,11 @@ pipeline {
     }
 
     environment {
-        APP_NAME         = 'register-app-pipeline'
-        RELEASE          = '1.0.0'
-        DOCKER_USER      = 'omkar1993'
-        IMAGE_NAME       = "${DOCKER_USER}/${APP_NAME}"
-        IMAGE_TAG        = "${RELEASE}-${BUILD_NUMBER}"
+        APP_NAME    = 'register-app-pipeline'
+        RELEASE     = '1.0.0'
+        DOCKER_USER = 'omkar1993'
+        IMAGE_NAME  = "${DOCKER_USER}/${APP_NAME}"
+        IMAGE_TAG   = "${RELEASE}-${BUILD_NUMBER}"
     }
 
     stages {
@@ -59,11 +60,15 @@ pipeline {
 
         stage('Quality Gate') {
             steps {
-                script {
-                    waitForQualityGate(
-                        abortPipeline: false,
-                        credentialsId: 'jenkins-sonarqube-token'
-                    )
+                timeout(time: 5, unit: 'MINUTES') {
+                    script {
+                        def qg = waitForQualityGate(
+                            abortPipeline: false,
+                            credentialsId: 'jenkins-sonarqube-token'
+                        )
+
+                        echo "Quality Gate Status: ${qg.status}"
+                    }
                 }
             }
         }
@@ -80,7 +85,6 @@ pipeline {
                         )
 
                         dockerImage.push()
-
                         dockerImage.push('latest')
                     }
                 }
