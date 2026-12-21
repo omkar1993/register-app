@@ -1,4 +1,3 @@
-
 pipeline {
     agent {
         label 'Jenkins-Agent'
@@ -43,7 +42,9 @@ pipeline {
                     installationName: 'sonarqube-server',
                     credentialsId: 'jenkins-sonarqube-token'
                 ) {
-                    sh 'mvn sonar:sonar'
+                    sh '''
+                        mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar
+                    '''
                 }
             }
         }
