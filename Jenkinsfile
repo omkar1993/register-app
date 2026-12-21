@@ -40,13 +40,10 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv(
-                    installationName: 'sonarqube-scanner',
+                    installationName: 'sonarqube-server',
                     credentialsId: 'jenkins-sonarqube-token'
                 ) {
-                    sh '''
-                        mvn install -DskipTests \
-                        org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
-                    '''
+                    sh 'mvn sonar:sonar'
                 }
             }
         }
