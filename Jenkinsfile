@@ -40,7 +40,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv(
-                    installationName: 'sonarqube',
+                    installationName: 'sonarqube-scanner',
                     credentialsId: 'jenkins-sonarqube-token'
                 ) {
                     sh '''
