@@ -127,8 +127,8 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'jenkins-cd-credentials',
-                        usernameVariable: 'CD_USER',
+                        credentialsId: 'JENKINS_API_TOKEN',
+                        usernameVariable: 'clouduser',
                         passwordVariable: 'JENKINS_API_TOKEN'
                     )
                 ]) {
