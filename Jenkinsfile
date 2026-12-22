@@ -12,9 +12,10 @@ pipeline {
         APP_NAME    = 'register-app-pipeline'
         RELEASE     = '1.0.0'
         DOCKER_USER = 'omkar1993'
+        CD_USER     = 'your-jenkins-username'
+
         IMAGE_NAME  = "${DOCKER_USER}/${APP_NAME}"
         IMAGE_TAG   = "${RELEASE}-${BUILD_NUMBER}"
-        JENKINS_API_TOKEN = credentials("JENKINS_API_TOKEN")
     }
 
     stages {
@@ -126,10 +127,9 @@ pipeline {
         stage('Trigger CD Pipeline') {
             steps {
                 withCredentials([
-                    usernamePassword(
+                    string(
                         credentialsId: 'JENKINS_API_TOKEN',
-                        usernameVariable: 'clouduser',
-                        passwordVariable: 'JENKINS_API_TOKEN'
+                        variable: 'JENKINS_API_TOKEN'
                     )
                 ]) {
                     sh '''
